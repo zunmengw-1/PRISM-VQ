@@ -1,0 +1,17 @@
+# Core Deep Learning & Scientific Computing
+torch>=2.4.0
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+PyYAML>=6.0.1
+matplotlib>=3.9.0
+statsmodels>=0.14.0
+
+# GBDT Baselines
+lightgbm>=4.5.0
+xgboost>=2.1.0
+
+# Quantitative Backtesting & Testing
+pyqlib>=0.9.6
+pytest>=8.0.0

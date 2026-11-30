@@ -1,0 +1,45 @@
+{
+  "variant": "transformer",
+  "seed": 3,
+  "device": "cuda",
+  "epochs_ran": 17,
+  "best_epoch": 2,
+  "best_val_loss": 0.9979666044481662,
+  "train_seconds": 930.58,
+  "metrics": {
+    "valid": {
+      "trading_days": 476,
+      "mean_valid_stocks": 298.9264705882353,
+      "IC": 0.033785743431691904,
+      "IC_std": 0.1674915323665371,
+      "ICIR": 0.20171612829808888,
+      "RankIC": 0.04741978450288394,
+      "RankIC_std": 0.16498617496264803,
+      "RankICIR": 0.28741671545279185,
+      "positive_rankic_rate": 0.6071428571428571,
+      "val_loss": 0.9979666044481662
+    },
+    "test_paper": {
+      "trading_days": 726,
+      "mean_valid_stocks": 299.7176308539945,
+      "IC": 0.05127346845319248,
+      "IC_std": 0.18380082885006496,
+      "ICIR": 0.2789621177117687,
+      "RankIC": 0.06272682299081134,
+      "RankIC_std": 0.1818501301640789,
+      "RankICIR": 0.34493691554806405,
+      "positive_rankic_rate": 0.6377410468319559
+    },
+    "test_2025": {
+      "trading_days": 243,
+      "mean_valid_stocks": 298.9218106995885,
+      "IC": 0.004718519152767928,
+      "IC_std": 0.21835277371325132,
+      "ICIR": 0.021609613986238875,
+      "RankIC": 0.039769136076416335,
+      "RankIC_std": 0.2063539442227773,
+      "RankICIR": 0.1927229267470751,
+      "positive_rankic_rate": 0.5761316872427984
+    }
+  }
+}

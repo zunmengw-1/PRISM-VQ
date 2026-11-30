@@ -1,0 +1,105 @@
+{
+  "mode": "vqvae",
+  "use_vq": true,
+  "device": "mps",
+  "seed": 42,
+  "purged_split": true,
+  "epochs_ran": 34,
+  "best_epoch": 19,
+  "best_val_loss": 0.5948780582231634,
+  "best_epoch_metrics": {
+    "epoch": 19,
+    "lr_end": 6.840622763423444e-05,
+    "train_total_loss": 0.6107383850144177,
+    "train_recon_loss": 0.3575911375304324,
+    "train_vq_loss": 0.2530581248689995,
+    "train_pred_loss": 0.8912334334559557,
+    "train_perplexity": 66.3033981745507,
+    "train_active_codes": 512,
+    "val_total_loss": 0.5948780582231634,
+    "val_recon_loss": 0.3558830832984267,
+    "val_vq_loss": 0.23890482734481827,
+    "val_pred_loss": 0.90147055823262,
+    "val_perplexity": 95.8424203916758,
+    "val_active_codes": 511,
+    "val_codebook_utilization": 0.998,
+    "val_aux_ret5d_RankIC": 0.0142,
+    "epoch_seconds": 182.76
+  },
+  "checkpoint_path": "prism_vq_repro/results/phase3a_stage1/stage1_vqvae_best.pt",
+  "total_train_seconds": 7099.71,
+  "export_report": {
+    "mode": "vqvae",
+    "splits": {
+      "train": {
+        "samples": 738758,
+        "trading_days": 2675,
+        "latent_file": "prism_vq_repro/cache/stage1_latents/vqvae_train.npz",
+        "file_size_mb": 366.36,
+        "active_codes": 512,
+        "codebook_utilization": 1.0,
+        "overall_perplexity": 446.57
+      },
+      "valid": {
+        "samples": 145287,
+        "trading_days": 486,
+        "latent_file": "prism_vq_repro/cache/stage1_latents/vqvae_valid.npz",
+        "file_size_mb": 72.05,
+        "active_codes": 511,
+        "codebook_utilization": 0.998,
+        "overall_perplexity": 436.67,
+        "standalone_aux_metrics": {
+          "trading_days": 486,
+          "mean_valid_stocks": 298.94444444444446,
+          "IC": 0.008801352115382353,
+          "IC_std": 0.11001701636189562,
+          "ICIR": 0.07999991643502433,
+          "RankIC": 0.013396314988468317,
+          "RankIC_std": 0.11417485975452157,
+          "RankICIR": 0.11733156508596275,
+          "positive_rankic_rate": 0.5390946502057613
+        }
+      },
+      "test_paper": {
+        "samples": 217800,
+        "trading_days": 726,
+        "latent_file": "prism_vq_repro/cache/stage1_latents/vqvae_test_paper.npz",
+        "file_size_mb": 108.01,
+        "active_codes": 512,
+        "codebook_utilization": 1.0,
+        "overall_perplexity": 444.01,
+        "standalone_aux_metrics": {
+          "trading_days": 726,
+          "mean_valid_stocks": 299.7176308539945,
+          "IC": 0.015211102372042023,
+          "IC_std": 0.12234831125340868,
+          "ICIR": 0.12432621436463213,
+          "RankIC": 0.0207368119278552,
+          "RankIC_std": 0.13132759121034074,
+          "RankICIR": 0.15790141079068526,
+          "positive_rankic_rate": 0.5550964187327824
+        }
+      },
+      "test_2025": {
+        "samples": 72829,
+        "trading_days": 243,
+        "latent_file": "prism_vq_repro/cache/stage1_latents/vqvae_test_2025.npz",
+        "file_size_mb": 36.12,
+        "active_codes": 512,
+        "codebook_utilization": 1.0,
+        "overall_perplexity": 437.45,
+        "standalone_aux_metrics": {
+          "trading_days": 243,
+          "mean_valid_stocks": 298.9218106995885,
+          "IC": 0.000272380950953628,
+          "IC_std": 0.11539962875858535,
+          "ICIR": 0.002360327792071547,
+          "RankIC": 0.01144483390084929,
+          "RankIC_std": 0.1250040337179479,
+          "RankICIR": 0.09155571672729196,
+          "positive_rankic_rate": 0.522633744855967
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "provider_uri": "data/qlib_cn_day",
+  "calendar_start": "2000-01-04",
+  "calendar_end": "2026-11-27",
+  "total_calendar_days": 6519,
+  "pre_2009_history_days": 2171,
+  "post_2024_label_tail_days": 461,
+  "covers_paper_protocol_2009_2024": true,
+  "paper_splits": {
+    "train": {
+      "requested": [
+        "2009-01-01",
+        "2019-12-31"
+      ],
+      "first_trading_day": "2009-01-05",
+      "last_trading_day": "2019-12-31",
+      "trading_days": 2675
+    },
+    "valid": {
+      "requested": [
+        "2020-01-01",
+        "2021-12-31"
+      ],
+      "first_trading_day": "2020-01-02",
+      "last_trading_day": "2021-12-31",
+      "trading_days": 486
+    },
+    "test": {
+      "requested": [
+        "2022-01-01",
+        "2024-12-31"
+      ],
+      "first_trading_day": "2022-01-04",
+      "last_trading_day": "2024-12-31",
+      "trading_days": 726
+    }
+  },
+  "csi300_constituents": {
+    "instrument_file_rows": 1227,
+    "distinct_historical_stocks": 949,
+    "unique_entry_dates": 69,
+    "unique_exit_dates": 70,
+    "point_in_time_verified": true,
+    "daily_count_2009_2024": {
+      "min": 298,
+      "p05": 300.0,
+      "median": 300.0,
+      "max": 300,
+      "days_below_290": 0,
+      "days_above_310": 0
+    },
+    "constituent_counts_on_sample_dates": {
+      "2009-06-01": 300,
+      "2014-06-03": 300,
+      "2019-06-03": 300,
+      "2022-06-01": 300,
+      "2024-06-03": 300
+    },
+    "overlap_2009_vs_2024": 94,
+    "overlap_2019_vs_2024": 182
+  },
+  "benchmark_SH000300": {
+    "available": true,
+    "expected_days": 3887,
+    "finite_close_days": 3887,
+    "missing_close_days": 0,
+    "first_close_date": "2009-01-05",
+    "last_close_date": "2024-12-31",
+    "first_close_value": 1.9159332513809204,
+    "last_close_value": 4.003815650939941
+  },
+  "jkp_china_factors": {
+    "themes_count": 13,
+    "themes": [
+      "JKP_accruals_RET20D",
+      "JKP_debt_issuance_RET20D",
+      "JKP_investment_RET20D",
+      "JKP_low_leverage_RET20D",
+      "JKP_low_risk_RET20D",
+      "JKP_momentum_RET20D",
+      "JKP_profit_growth_RET20D",
+      "JKP_profitability_RET20D",
+      "JKP_quality_RET20D",
+      "JKP_seasonality_RET20D",
+      "JKP_short_term_reversal_RET20D",
+      "JKP_size_RET20D",
+      "JKP_value_RET20D"
+    ],
+    "raw_date_range": [
+      "1993-11-01",
+      "2025-12-31"
+    ],
+    "check_window": [
+      "2008-11-03",
+      "2024-12-31"
+    ],
+    "check_trading_days": 3930,
+    "raw_days_with_any_nan": 0,
+    "raw_nan_sample_dates": [],
+    "rolling20_days_with_any_nan": 0,
+    "rolling20_nan_sample_dates": [],
+    "rolling20_nan_cell_fraction": 0.0
+  },
+  "alpha158_and_labels": {
+    "alpha158_feature_count": 158,
+    "spot_checks": [
+      {
+        "window": [
+          "2009-01-05",
+          "2009-01-16"
+        ],
+        "stock_days": 3000,
+        "daily_stocks_min": 300,
+        "daily_stocks_max": 300,
+        "finite_feature_fraction": 0.980873,
+        "entirely_missing_features": [],
+        "features_below_90pct_coverage": {},
+        "vwap0_finite_fraction": 0.972667,
+        "raw_vwap_finite_fraction": 0.972667,
+        "raw_factor_finite_fraction": 1.0,
+        "ret_5d_finite_fraction": 0.967,
+        "ret_10d_finite_fraction": 0.965667
+      },
+      {
+        "window": [
+          "2015-06-01",
+          "2015-06-12"
+        ],
+        "stock_days": 3000,
+        "daily_stocks_min": 300,
+        "daily_stocks_max": 300,
+        "finite_feature_fraction": 0.949692,
+        "entirely_missing_features": [],
+        "features_below_90pct_coverage": {
+          "ROC30": 0.8823,
+          "ROC60": 0.8993
+        },
+        "vwap0_finite_fraction": 0.925667,
+        "raw_vwap_finite_fraction": 0.925667,
+        "raw_factor_finite_fraction": 1.0,
+        "ret_5d_finite_fraction": 0.907667,
+        "ret_10d_finite_fraction": 0.902
+      },
+      {
+        "window": [
+          "2019-12-16",
+          "2019-12-31"
+        ],
+        "stock_days": 3600,
+        "daily_stocks_min": 300,
+        "daily_stocks_max": 300,
+        "finite_feature_fraction": 0.998755,
+        "entirely_missing_features": [],
+        "features_below_90pct_coverage": {},
+        "vwap0_finite_fraction": 0.997778,
+        "raw_vwap_finite_fraction": 0.997778,
+        "raw_factor_finite_fraction": 1.0,
+        "ret_5d_finite_fraction": 0.997222,
+        "ret_10d_finite_fraction": 0.9975
+      },
+      {
+        "window": [
+          "2022-01-04",
+          "2022-01-17"
+        ],
+        "stock_days": 3000,
+        "daily_stocks_min": 300,
+        "daily_stocks_max": 300,
+        "finite_feature_fraction": 0.999964,
+        "entirely_missing_features": [],
+        "features_below_90pct_coverage": {},
+        "vwap0_finite_fraction": 1.0,
+        "raw_vwap_finite_fraction": 1.0,
+        "raw_factor_finite_fraction": 1.0,
+        "ret_5d_finite_fraction": 0.998667,
+        "ret_10d_finite_fraction": 0.998
+      },
+      {
+        "window": [
+          "2024-12-16",
+          "2024-12-31"
+        ],
+        "stock_days": 3600,
+        "daily_stocks_min": 300,
+        "daily_stocks_max": 300,
+        "finite_feature_fraction": 0.998912,
+        "entirely_missing_features": [],
+        "features_below_90pct_coverage": {},
+        "vwap0_finite_fraction": 0.998056,
+        "raw_vwap_finite_fraction": 0.998056,
+        "raw_factor_finite_fraction": 1.0,
+        "ret_5d_finite_fraction": 0.996667,
+        "ret_10d_finite_fraction": 0.995556
+      }
+    ]
+  },
+  "packages": {
+    "torch": "2.14.0",
+    "pytorch_lightning": null,
+    "qlib": "0.9.7",
+    "numpy": "2.5.0",
+    "pandas": "3.0.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": null,
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.11.0",
+    "seaborn": null,
+    "yaml": "6.0.3",
+    "einops": null,
+    "pytest": "9.1.1",
+    "hydra": null,
+    "omegaconf": null
+  },
+  "audit_seconds": 144.55
+}

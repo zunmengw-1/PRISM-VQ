@@ -1,0 +1,63 @@
+# ==============================================================================
+# PRISM-VQ (IJCAI-ECAI 2026) 沪深 300 实验配置文件
+# 说明：沿用论文第 5.1 节 CSI 300 核心超参数，并启用 10 日 Purge Gap 边界隔离
+# ==============================================================================
+
+data:
+  universe: "csi300"                                  # 目标股票池：沪深 300 历史动态成分股
+  cache_dir: "cache/csi300_2009_2025"                 # 相对仓库根目录的压缩面板缓存路径
+  qlib_provider: ""                                   # 留空则自动读取 $QLIB_CN_DATA_DIR 或 ~/.qlib/qlib_data/cn_data
+  num_features: 158                                   # Alpha158 技术面特征维度 C
+  num_prior_factors: 13                               # JKP 中国市场 13 大主题先验因子维度 P
+  seq_len: 20                                         # 历史回看窗口长度 T=20 交易日
+  num_horizons: 10                                    # 辅助多步远期收益标签数量（RET_1D..RET_10D）
+  target_day: 5                                       # 主预测目标：5 日远期收益（索引 4，即 t+1 收盘至 t+5 收盘）
+  use_purged_split: true                              # 默认启用 10 交易日 Purge Gap 严格隔离训练/验证边界
+
+stage1:
+  hidden_size: 128                                    # GRU 时序编码器隐藏维度 H
+  vq_embed_dim: 128                                   # 空间编码与离散码本嵌入维度 d_s
+  num_embed: 512                                      # 离散码本大小 K=512
+  encoder_num_heads: 2                                # 跨股票自注意力头数
+  encoder_num_layers: 1                               # 跨股票 Transformer 层数
+  commit_weight: 0.25                                 # 承诺损失权重 lambda_commit
+  ema_decay: 0.99                                     # 码字使用率平滑衰减系数（用于死码动态重置）
+  distance: "l2"                                      # 码本最近邻度量：负欧氏平方距离
+  anchor: "probrandom"                                # 死码动态重初始化策略（按距离概率采样特征）
+  contras_loss: true                                  # 是否启用码本对比学习正则（tau=0.07）
+  contras_temp: 0.07                                  # 对比学习温度系数
+  decoder_initial_t: 5                                # 解码器初始时间分辨率 T0（经 2 次 2x 上采样恢复至 T=20）
+  decoder_hidden_channels: 128                        # FiLM 上采样解码器隐藏通道数
+  pred_num_gru_layers: 1                              # 多步辅助收益预测 GRU 层数
+  pred_dropout: 0.1                                   # 辅助预测器 Dropout 比例
+  pred_weight: 0.0001                                 # 多步辅助预测损失权重 lambda_pred = 1e-4
+
+stage2:
+  d_model: 64                                         # 时间 Transformer 隐层维度 d_t（论文表 1/图 4 最优值）
+  dim_feedforward: 128                                # 时间 Transformer 前馈层维度
+  num_heads: 2                                        # CSI 300 时间注意力头数（S&P 500 为 4）
+  num_layers: 1                                       # 时间 Transformer 层数
+  dropout: 0.1                                        # 全局 Dropout 比例
+  dlinear_kernel_size: 3                              # DLinear 趋势-季节滑动平均卷积核大小
+  dlinear_individual: false                           # 是否为每个特征通道单独分配线性层
+  n_experts: 2                                        # CSI 300 专家数量 M_e=2（论文第 5.1 节）
+  top_k: 1                                            # 每个样本激活的专家数 k=1
+  moe_hidden: 64                                      # 单个专家 MLP 输出维度
+  aux_weight: 0.01                                    # CSI 300 辅助正则权重 lambda_balance=0.01
+  aux_softcap: 3.0                                    # 辅助损失软上限 softcap_log1p 缩放常数
+  rank_loss_alpha: 0.0                                # Pairwise 排序损失权重（0.0 即纯 MSE，与官方一致）
+  use_prior: true                                     # 是否在收益公式中启用 JKP 先验因子项
+
+training:
+  device: "auto"                                      # 自动优先选择 CUDA（云 GPU），次选 MPS（Apple Silicon），最后 CPU
+  stage1_seed: 42                                     # Stage 1 固定随机种子（与论文一致）
+  stage2_seeds: [0, 1, 2, 3, 4]                       # Stage 2 严格 5 种子重复实验
+  learning_rate: 0.0001                               # AdamW 学习率 1e-4
+  weight_decay_stage1: 0.01                           # Stage 1 AdamW 权重衰减（PyTorch 默认值）
+  weight_decay_stage2: 0.00001                        # Stage 2 AdamW 权重衰减 1e-5
+  stage1_max_epochs: 50                               # Stage 1 最大训练轮次
+  stage2_max_epochs: 50                               # Stage 2 最大训练轮次
+  early_stop_patience: 15                             # 验证集损失早停容忍轮次
+  early_stop_min_delta: 0.00001                       # 验证集最小有效改善阈值
+  grad_clip_norm: 1.0                                 # 梯度 L2 范数裁剪阈值
+  warmup_ratio: 0.05                                  # Stage 2 线性预热步数占比（后接余弦退火）

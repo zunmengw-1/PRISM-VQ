@@ -1,0 +1,32 @@
+# Python / pytest caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.DS_Store
+
+# Large binary data caches & frozen latent arrays
+cache/
+
+# Large model checkpoints, per-stock predictions & temporary logs
+*.pt
+*.pth
+*.ckpt
+*.npz
+*_preds.csv
+*.tar.gz
+*.sha256
+cloud_logs/
+
+# Keep repository results/ concise (summaries, Seed-0 backtest curves, and RQ4/RQ5 tables)
+results/phase0/mps_bench.json
+results/**/*_valid_daily_ic.csv
+results/**/*_valid_moe_daily.csv
+results/**/*_moe_daily.csv
+results/**/ensemble_zscore_*.csv
+results/**/seed_[1-9]_*.csv
+results/phase5_evaluation/bt_k30_prism_*.csv
+results/phase5_evaluation/bt_k30_baseline_*.csv
